@@ -1,0 +1,25 @@
+
+TASK [Welcome to the RHCSA 8 Study/Test Environment!] **************************
+ok: [server1.eight.example.com] =>
+  msg:
+  - ' The repo server, Server 1, and Server 2 have been set up successfully!'
+  - '------------------------------------------------------------------------'
+  - ' Server 1 is rebooting.  If you are unable to access it right away,'
+  - ' wait a couple moments, then try again.'
+  - '------------------------------------------------------------------------'
+  - ' Accessing The Systems:'
+  - '- Server 1 - 192.168.55.150'
+  - '- Server 2 - 192.168.55.151'
+  - '- Server 3 - 192.168.55.149'
+  - '- Username/Password - vagrant/vagrant or root/password'
+  - '- Access example - `ssh root@192.168.55.150` or `vagrant ssh system1`'
+  - ' -----------------------------------------------------------------------'
+  - '- Two additional interfaces and drives are on Server 2.'
+  - '- Happy Studying!'
+
+PLAY RECAP *********************************************************************
+repo.eight.example.com     : ok=9    changed=8    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+server1.eight.example.com  : ok=16   changed=13   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+server2.eight.example.com  : ok=16   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+==> server1: Running provisioner: shell...

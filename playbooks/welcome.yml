@@ -1,0 +1,15 @@
+---
+- name: Show RHCSA 9 lab summary
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Lab access summary
+      ansible.builtin.debug:
+        msg:
+          - "RHCSA 9-style lab baseline is ready."
+          - "repo:        192.168.55.149 repo.lab.example.com"
+          - "servera:     192.168.55.150 servera.lab.example.com"
+          - "serverb:     192.168.55.151 serverb.lab.example.com"
+          - "workstation: 192.168.55.152 workstation.lab.example.com"
+          - "Use the vagrant account for lab access. Root SSH/password shortcuts are not configured."
+          - "Repo paths, if populated on the repo VM: http://repo.lab.example.com/BaseOS and http://repo.lab.example.com/AppStream"

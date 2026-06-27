@@ -1,0 +1,20 @@
+---
+- name: Baseline serverb only
+  hosts: serverb
+  gather_facts: false
+  tasks:
+    - name: Set hostname
+      ansible.builtin.hostname:
+        name: serverb.lab.example.com
+
+    - name: Install lab host map
+      ansible.builtin.copy:
+        dest: /etc/hosts
+        mode: "0644"
+        content: |
+          127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4
+          ::1 localhost localhost.localdomain localhost6 localhost6.localdomain6
+          192.168.55.149 repo.lab.example.com repo
+          192.168.55.150 servera.lab.example.com servera server1.lab.example.com server1
+          192.168.55.151 serverb.lab.example.com serverb server2.lab.example.com server2
+          192.168.55.152 workstation.lab.example.com workstation

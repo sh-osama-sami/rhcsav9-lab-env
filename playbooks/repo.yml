@@ -1,0 +1,36 @@
+---
+- name: Baseline repo server
+  hosts: repo
+  gather_facts: false
+  tasks:
+    - name: Set hostname
+      ansible.builtin.hostname:
+        name: repo.lab.example.com
+
+    - name: Install lab host map
+      ansible.builtin.copy:
+        dest: /etc/hosts
+        mode: "0644"
+        content: |
+          127.0.0.1 localhost localhost.localdomain localhost4 localhost4.localdomain4
+          ::1 localhost localhost.localdomain localhost6 localhost.localdomain6
+          192.168.55.149 repo.lab.example.com repo
+          192.168.55.150 servera.lab.example.com servera server1.lab.example.com server1
+          192.168.55.151 serverb.lab.example.com serverb server2.lab.example.com server2
+          192.168.55.152 workstation.lab.example.com workstation
+
+    - name: Ensure repo document roots exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - /var/www/html/BaseOS
+        - /var/www/html/AppStream
+
+    - name: Ensure httpd is running when available
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+      ignore_errors: true

@@ -1,0 +1,15 @@
+[repo]
+repo.lab.example.com ansible_host=192.168.55.149 ansible_user=vagrant ansible_python_interpreter=/usr/bin/python3
+
+[servers]
+servera.lab.example.com ansible_host=192.168.55.150 ansible_user=vagrant ansible_python_interpreter=/usr/bin/python3
+serverb.lab.example.com ansible_host=192.168.55.151 ansible_user=vagrant ansible_python_interpreter=/usr/bin/python3
+
+[servera]
+servera.lab.example.com
+
+[serverb]
+serverb.lab.example.com
+
+[workstation]
+workstation.lab.example.com ansible_host=192.168.55.152 ansible_user=vagrant ansible_python_interpreter=/usr/bin/python3
